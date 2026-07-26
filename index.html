@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La historia del átomo — Línea del tiempo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15261f;
+    --panel:#1c3327;
+    --panel-2:#213b2d;
+    --chalk:#f5efe0;
+    --chalk-dim:#b7c9bc;
+    --yellow:#e7b750;
+    --red:#d1495b;
+    --blue:#7fa8c9;
+    --line:rgba(245,239,224,.16);
+    --line-strong:rgba(245,239,224,.3);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--chalk);
+    font-family:'Courier Prime',monospace;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  /* chalk-dust grain overlay */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:999;
+    opacity:.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' fill='%23ffffff'/></svg>");
+  }
+  h1,h2,h3,.display{font-family:'Anton',sans-serif; letter-spacing:.01em; text-transform:uppercase;}
+  .mono{font-family:'Bebas Neue',sans-serif; letter-spacing:.02em;}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:9vh 6vw 6vh;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(231,183,80,.10), transparent 50%),
+      radial-gradient(ellipse at 92% 85%, rgba(127,168,201,.12), transparent 55%),
+      var(--bg);
+    border-bottom:1px dashed var(--line-strong);
+  }
+  .cover-orbit{
+    position:absolute; right:-6%; top:50%; transform:translateY(-50%);
+    width:min(62vw,560px); height:min(62vw,560px); opacity:.5;
+    pointer-events:none;
+  }
+  .cover-eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-family:'Bebas Neue',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.68rem;
+    color:var(--bg);
+    background:var(--yellow);
+    padding:.35rem .7rem;
+    border-radius:3px;
+    margin-bottom:1.4rem;
+    width:fit-content;
+  }
+  .cover h1{
+    font-size:clamp(2.6rem,6.4vw,5rem);
+    font-weight:700;
+    line-height:1.0;
+    margin:0 0 .4rem;
+    max-width:14ch;
+    color:var(--chalk);
+  }
+  .cover h1 em{
+    font-style:normal;
+    color:var(--blue);
+    position:relative;
+    font-weight:700;
+  }
+  .chalk-underline{display:block; width:min(360px,80vw); height:18px; margin:.2rem 0 1.6rem;}
+  .cover p.lede{
+    max-width:48ch;
+    color:var(--chalk-dim);
+    font-size:1.12rem;
+    font-style:italic;
+    font-weight:400;
+    margin:0 0 2.2rem;
+  }
+  .meta-row{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:.76rem;
+    color:var(--chalk-dim);
+    margin-bottom:2.2rem;
+    display:flex; flex-wrap:wrap; gap:.5rem .9rem;
+  }
+  .meta-row strong{color:var(--chalk); font-weight:700;}
+
+  .student-card{
+    position:relative;
+    background:var(--panel);
+    border:1px dashed var(--line-strong);
+    border-radius:3px;
+    padding:1.3rem 1.5rem 1.1rem;
+    max-width:520px;
+    transform:rotate(-.6deg);
+    box-shadow:0 10px 24px rgba(0,0,0,.28);
+  }
+  .student-card::before{
+    content:'';
+    position:absolute; top:-11px; left:28px;
+    width:44px; height:20px;
+    background:rgba(231,183,80,.55);
+    border:1px solid rgba(231,183,80,.7);
+    transform:rotate(-4deg);
+  }
+  .student-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(150px,1fr));
+    gap:.9rem 2rem;
+  }
+  .field label{
+    display:block;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:.62rem;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    color:var(--chalk-dim);
+    margin-bottom:.3rem;
+  }
+  .field .static-value{
+    font-family:'Courier Prime',monospace;
+    font-size:1.02rem;
+    font-weight:700;
+    color:var(--chalk);
+  }
+
+  .scroll-hint{
+    position:absolute; bottom:2.2rem; left:6vw;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:.68rem; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--chalk-dim);
+    display:flex; align-items:center; gap:.6rem;
+  }
+  .scroll-hint::after{
+    content:'';
+    width:1px; height:26px;
+    background:linear-gradient(var(--yellow),transparent);
+    animation:drip 1.8s infinite;
+  }
+  @keyframes drip{0%{opacity:0; transform:translateY(-6px);}50%{opacity:1;}100%{opacity:0; transform:translateY(6px);}}
+
+  /* ---------- INTRO STRIP ---------- */
+  .intro{
+    padding:5rem 6vw 3rem;
+    max-width:900px;
+  }
+  .intro .kicker{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:.7rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--red);
+    margin-bottom:.8rem;
+  }
+  .intro h2{
+    font-size:clamp(1.6rem,3.2vw,2.3rem);
+    font-weight:700; color:var(--chalk);
+    margin:0 0 1rem;
+    line-height:1.15;
+  }
+  .intro p{color:var(--chalk-dim); max-width:64ch; font-size:1.04rem;}
+  .legend{
+    display:flex; gap:1.6rem; flex-wrap:wrap; margin-top:2rem;
+    font-family:'Bebas Neue',sans-serif; font-size:.7rem; color:var(--chalk-dim);
+  }
+  .legend span{display:inline-flex; align-items:center; gap:.55rem;}
+  .legend i{width:12px; height:12px; border-radius:2px; display:inline-block; border:1px dashed rgba(0,0,0,.25);}
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{
+    position:relative;
+    max-width:1000px;
+    margin:0 auto;
+    padding:2rem 6vw 8rem;
+  }
+  .spine{
+    position:absolute;
+    left:calc(6vw + 29px);
+    top:0; bottom:0;
+    width:0;
+    border-left:2px dashed var(--line-strong);
+  }
+  .era-label{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:.66rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--chalk-dim);
+    margin:3.4rem 0 1.2rem 66px;
+    display:flex; align-items:center; gap:.7rem;
+  }
+  .era-label:first-of-type{margin-top:1rem;}
+  .era-label::before{content:''; width:18px; height:1px; background:var(--chalk-dim);}
+
+  .node{
+    position:relative;
+    margin-left:66px;
+    margin-bottom:1.1rem;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--panel);
+    overflow:hidden;
+    transition:border-color .25s;
+  }
+  .node.open{border-color:var(--line-strong);}
+  .node[data-era="antiguo"]{--tile-c:var(--chalk);}
+  .node[data-era="clasico"]{--tile-c:var(--yellow);}
+  .node[data-era="cuantico"]{--tile-c:var(--blue);}
+
+  .node-head{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:1.1rem;
+    padding:1rem 1.3rem;
+    background:none;
+    border:none;
+    cursor:pointer;
+    text-align:left;
+    color:inherit;
+    font:inherit;
+  }
+  .node-head:hover{background:rgba(245,239,224,.03);}
+
+  .portrait{
+    position:relative;
+    flex-shrink:0;
+    width:50px; height:50px;
+    border-radius:6px;
+    border:1.5px dashed var(--tile-c, var(--chalk-dim));
+    overflow:hidden;
+    background:var(--panel-2);
+    isolation:isolate;
+  }
+  .portrait::before{
+    content:attr(data-init);
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Anton',sans-serif; font-weight:700; font-size:.95rem;
+    color:var(--tile-c, var(--chalk-dim));
+    z-index:0;
+  }
+  .portrait img{
+    position:relative; z-index:1;
+    width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block;
+    filter:grayscale(1) contrast(1.12) brightness(.92);
+  }
+  .portrait::after{
+    content:''; position:absolute; inset:0;
+    background:var(--tile-c, var(--chalk-dim));
+    mix-blend-mode:multiply; opacity:.45; z-index:2; pointer-events:none;
+  }
+
+  .year{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:.76rem;
+    color:var(--chalk-dim);
+    min-width:96px;
+  }
+  .node-name{
+    font-family:'Anton',sans-serif;
+    font-size:1.18rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    color:var(--chalk);
+    flex:1;
+  }
+  .node-tag{
+    font-family:'Courier Prime',monospace;
+    font-style:italic;
+    font-size:.86rem;
+    color:var(--chalk-dim);
+    text-align:right;
+    display:none;
+  }
+  @media(min-width:640px){.node-tag{display:block;}}
+  .chevron{
+    width:20px; height:20px; flex-shrink:0;
+    color:var(--chalk-dim);
+    transition:transform .25s;
+  }
+  .node.open .chevron{transform:rotate(45deg); color:var(--yellow);}
+
+  .node-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .35s ease;
+  }
+  .node.open .node-body{max-height:1000px;}
+  .node-body-inner{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:1.6rem;
+    padding:0 1.3rem 1.6rem;
+  }
+  @media(max-width:640px){.node-body-inner{grid-template-columns:1fr;}}
+
+  .diagram-col{display:flex; flex-direction:column; gap:.9rem;}
+  .subject-card{
+    display:flex; align-items:center; gap:.9rem;
+    background:var(--panel-2);
+    border:1px dashed var(--line-strong);
+    border-radius:6px;
+    padding:.8rem .9rem;
+  }
+  .portrait-lg{
+    position:relative;
+    flex-shrink:0;
+    width:68px; height:68px;
+    border-radius:8px;
+    border:1.5px dashed var(--tile-c, var(--chalk-dim));
+    overflow:hidden;
+    background:var(--bg);
+    isolation:isolate;
+  }
+  .portrait-lg::before{
+    content:attr(data-init);
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Anton',sans-serif; font-weight:700; font-size:1.3rem;
+    color:var(--tile-c, var(--chalk-dim));
+    z-index:0;
+  }
+  .portrait-lg img{
+    position:relative; z-index:1;
+    width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block;
+    filter:grayscale(1) contrast(1.12) brightness(.92);
+  }
+  .portrait-lg .tint{
+    position:absolute; inset:0;
+    background:var(--tile-c, var(--chalk-dim));
+    mix-blend-mode:multiply; opacity:.45; z-index:2; pointer-events:none;
+  }
+  .badge{
+    position:absolute; bottom:-6px; right:-6px; z-index:3;
+    width:24px; height:24px;
+    border-radius:5px;
+    background:var(--bg);
+    border:1.5px dashed var(--tile-c, var(--chalk-dim));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue',sans-serif; font-weight:700; font-size:.62rem;
+    color:var(--tile-c, var(--chalk-dim));
+  }
+  .subject-card .who{display:flex; flex-direction:column; gap:.2rem;}
+  .subject-card .who strong{
+    font-family:'Anton',sans-serif; font-size:1.02rem; color:var(--chalk); font-weight:700;
+    text-transform:uppercase; letter-spacing:.02em;
+  }
+  .subject-card .who span{
+    font-family:'Bebas Neue',sans-serif; font-size:.68rem; color:var(--chalk-dim);
+  }
+  .diagram{
+    background:var(--bg);
+    border:1px dashed var(--line-strong);
+    border-radius:6px;
+    padding:.8rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:170px;
+  }
+  .diagram svg{width:100%; height:auto; max-height:200px;}
+
+  .content h4{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:.66rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--red);
+    margin:0 0 .6rem;
+  }
+  .content p{
+    margin:0 0 1rem;
+    color:var(--chalk-dim);
+    font-size:1rem;
+  }
+  .content p:last-child{margin-bottom:0;}
+
+  footer{
+    padding:3rem 6vw 5rem;
+    color:var(--chalk-dim);
+    font-family:'Bebas Neue',sans-serif;
+    font-size:.7rem;
+    text-align:center;
+    border-top:1px dashed var(--line);
+    max-width:1000px;
+    margin:0 auto;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Definiciones SVG compartidas: filtro de "boceto a mano" y tramas cruzadas de tiza -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="sketch" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" result="n" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+    </filter>
+    <pattern id="hatchYellow" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="5" stroke="#e7b750" stroke-width="1.1"/></pattern>
+    <pattern id="hatchBlue" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="5" stroke="#7fa8c9" stroke-width="1.1"/></pattern>
+    <pattern id="hatchChalk" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="5" stroke="#f5efe0" stroke-width="1.1"/></pattern>
+    <pattern id="hatchDim" width="5" height="5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="5" stroke="#b7c9bc" stroke-width="1.1"/></pattern>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#7fa8c9"/></marker>
+  </defs>
+</svg>
+
+<section class="cover">
+  <svg class="cover-orbit" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="6" fill="#e7b750"/>
+    <ellipse cx="200" cy="200" rx="160" ry="60" stroke="#7fa8c9" stroke-width="1" stroke-dasharray="3 5" opacity=".6" transform="rotate(20 200 200)"/>
+    <ellipse cx="200" cy="200" rx="160" ry="60" stroke="#d1495b" stroke-width="1" stroke-dasharray="3 5" opacity=".5" transform="rotate(80 200 200)"/>
+    <ellipse cx="200" cy="200" rx="160" ry="60" stroke="#f5efe0" stroke-width="1" stroke-dasharray="3 5" opacity=".3" transform="rotate(140 200 200)"/>
+    <circle cx="200" cy="60" r="4" fill="#7fa8c9"><animateTransform attributeName="transform" type="rotate" from="20 200 200" to="380 200 200" dur="14s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="140" r="4" fill="#d1495b"><animateTransform attributeName="transform" type="rotate" from="80 200 200" to="440 200 200" dur="10s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="140" r="3.2" fill="#f5efe0"><animateTransform attributeName="transform" type="rotate" from="140 200 200" to="500 200 200" dur="18s" repeatCount="indefinite"/></circle>
+  </svg>
+
+  <div class="cover-eyebrow">CTP Mario Quirós Sasso — Química 11mo — Tarea #1</div>
+  <h1>La historia del <em>átomo</em></h1>
+  <svg class="chalk-underline" viewBox="0 0 360 18" fill="none"><path d="M4,10 Q60,2 120,9 T240,8 T356,11" stroke="#e7b750" stroke-width="3" stroke-linecap="round"/></svg>
+  <p class="lede">Una línea del tiempo de los modelos atómicos, desde la especulación filosófica de la Antigua Grecia hasta la mecánica cuántica. Toca cada ficha para ver el retrato del científico, su modelo dibujado y su año.</p>
+
+  <div class="meta-row">
+    Profesora: <strong>Melissa Hidalgo Quesada</strong> · Periodo <strong>II</strong> · Nivel <strong>11mo</strong> · Puntos: <strong>32</strong> (10%)
+  </div>
+
+  <div class="student-card">
+    <div class="student-grid">
+      <div class="field"><label>Estudiante</label><div class="static-value">Mathias Castro Romero</div></div>
+      <div class="field"><label>Sección</label><div class="static-value">11-2</div></div>
+      <div class="field"><label>Fecha de entrega</label><div class="static-value">27/07/2026</div></div>
+      <div class="field"><label>Periodo</label><div class="static-value">II</div></div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Desliza para empezar</div>
+</section>
+
+<section class="intro">
+  <div class="kicker">Indicador · trabajo cotidiano</div>
+  <h2>Diez científicos, un mismo átomo que nunca dejó de cambiar</h2>
+  <p>Cada modelo no borró al anterior: lo corrigió. De la esfera maciza de Dalton a la nube de probabilidad de Schrödinger, el átomo pasó de ser una idea filosófica indivisible a una estructura con núcleo, partículas subatómicas y comportamiento ondulatorio. Toca cualquier ficha de la línea de tiempo para expandirla.</p>
+  <div class="legend">
+    <span><i style="background:#f5efe0"></i>Antigüedad</span>
+    <span><i style="background:#e7b750"></i>Modelo clásico</span>
+    <span><i style="background:#7fa8c9"></i>Modelo cuántico</span>
+  </div>
+</section>
+
+<div class="timeline" id="timeline"></div>
+
+<footer>
+  Química · 11mo · Modelos atómicos — hecho para la Tarea #1
+</footer>
+
+<script>
+const DATA = [
+  {
+    era:'antiguo', year:'~400 a.C.', name:'Demócrito', tag:'Filosofía', sym:'Dm',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Demokrit.jpg?width=400',
+    desc:[
+      'Propuso que toda la materia está formada por partículas diminutas, indivisibles e indestructibles a las que llamó "átomos" (del griego, "sin división"), separadas entre sí por espacio vacío.',
+      'Fue una idea puramente filosófica: no se basó en experimentos, sino en razonamiento lógico sobre si la materia podía dividirse infinitamente.'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="60" cy="100" r="26" fill="url(#hatchChalk)" stroke="#f5efe0" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="150" cy="60" r="26" fill="url(#hatchChalk)" stroke="#f5efe0" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="150" cy="145" r="26" fill="url(#hatchChalk)" stroke="#f5efe0" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="60" y="104" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#f5efe0">átomo</text>
+    <text x="120" y="110" font-size="9" font-family="Courier Prime" fill="#b7c9bc" text-anchor="middle">espacio vacío</text>
+    </svg>`
+  },
+  {
+    era:'clasico', year:'1803', name:'John Dalton', tag:'Modelo de la esfera maciza', sym:'Da',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/John Dalton by Charles Turner.jpg?width=400',
+    desc:[
+      'Formuló el primer modelo atómico con base científica: el átomo es una esfera maciza, indivisible e indestructible, como una diminuta bola de billar.',
+      'Postuló que todos los átomos de un mismo elemento son idénticos entre sí, y que se combinan en proporciones fijas y sencillas para formar compuestos.'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="120" cy="100" r="55" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="2" filter="url(#sketch)"/>
+    <text x="120" y="100" font-size="10" font-family="Courier Prime" text-anchor="middle" fill="#e7b750">esfera maciza</text>
+    <text x="120" y="116" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">indivisible</text>
+    </svg>`
+  },
+  {
+    era:'clasico', year:'1897', name:'J. J. Thomson', tag:'Modelo del "pudín de pasas"', sym:'Th',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/J.J Thomson.jpg?width=400',
+    desc:[
+      'Descubrió el electrón, la primera partícula subatómica identificada, demostrando que el átomo sí es divisible.',
+      'Propuso que el átomo es una esfera de carga positiva con electrones (carga negativa) incrustados en su interior, distribuidos de forma que el átomo resulta neutro en conjunto.'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="120" cy="100" r="55" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="95" cy="80" r="6" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="140" cy="70" r="6" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="150" cy="115" r="6" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="105" cy="125" r="6" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="130" cy="100" r="6" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="120" y="35" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">carga positiva (esfera)</text>
+    <text x="120" y="180" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">electrones (−)</text>
+    </svg>`
+  },
+  {
+    era:'clasico', year:'1909', name:'Robert Millikan', tag:'Experimento de la gota de aceite', sym:'Mk',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Robert Andrews Millikan 1920s.jpg?width=400',
+    desc:[
+      'Diseñó el experimento de la gota de aceite: pequeñas gotas cargadas se equilibraban entre dos placas metálicas con carga opuesta, controlando la fuerza eléctrica y la gravedad.',
+      'Con esto midió con precisión la carga eléctrica del electrón, lo que permitió calcular también su masa y confirmar experimentalmente su existencia.'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <rect x="40" y="28" width="160" height="9" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.4" filter="url(#sketch)"/><text x="120" y="22" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">placa (+)</text>
+    <rect x="40" y="163" width="160" height="9" fill="url(#hatchBlue)" stroke="#7fa8c9" stroke-width="1.4" filter="url(#sketch)"/><text x="120" y="188" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">placa (−)</text>
+    <circle cx="120" cy="95" r="9" fill="url(#hatchChalk)" stroke="#f5efe0" stroke-width="1.4" filter="url(#sketch)"/><text x="150" y="99" font-size="9" font-family="Courier Prime" fill="#b7c9bc">gota de aceite</text>
+    <line x1="120" y1="58" x2="120" y2="83" stroke="#7fa8c9" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </svg>`
+  },
+  {
+    era:'clasico', year:'1911', name:'Ernest Rutherford', tag:'Modelo nuclear', sym:'Rf',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Ernest Rutherford LOC.jpg?width=400',
+    desc:[
+      'A partir del experimento de la lámina de oro (bombardeó una lámina delgada con partículas alfa) descubrió que la mayor parte del átomo es espacio vacío.',
+      'Propuso el modelo nuclear: un núcleo pequeño, denso y con carga positiva concentra casi toda la masa del átomo, mientras los electrones giran alrededor de él a gran distancia.'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="120" cy="100" r="80" fill="none" stroke="#3d5a49" stroke-width="1.3" stroke-dasharray="2 5" filter="url(#sketch)"/>
+    <circle cx="120" cy="100" r="10" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="120" cy="30" r="5" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="200" cy="100" r="5" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="60" cy="150" r="5" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="120" y="118" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">núcleo (+)</text>
+    <text x="120" y="14" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">electrón</text>
+    <text x="120" y="196" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">espacio vacío</text>
+    </svg>`
+  },
+  {
+    era:'clasico', year:'1913', name:'Niels Bohr', tag:'Modelo de niveles de energía', sym:'Bh',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Niels Bohr - LOC - ggbain - 35303.jpg?width=400',
+    desc:[
+      'Corrigió el modelo de Rutherford proponiendo que los electrones giran en órbitas circulares fijas, llamadas niveles de energía, sin caer sobre el núcleo.',
+      'Cada nivel tiene una energía definida; un electrón solo cambia de órbita si absorbe o libera una cantidad exacta de energía (fotón).'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="120" cy="100" r="10" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="120" cy="100" r="30" fill="none" stroke="#7fa8c9" stroke-width="1.2" stroke-dasharray="3 3" filter="url(#sketch)"/>
+    <circle cx="120" cy="100" r="55" fill="none" stroke="#7fa8c9" stroke-width="1.2" stroke-dasharray="3 3" filter="url(#sketch)"/>
+    <circle cx="120" cy="100" r="80" fill="none" stroke="#7fa8c9" stroke-width="1.2" stroke-dasharray="3 3" filter="url(#sketch)"/>
+    <circle cx="150" cy="100" r="4" fill="none" stroke="#f5efe0" stroke-width="1.4" filter="url(#sketch)"/>
+    <circle cx="65" cy="100" r="4" fill="none" stroke="#f5efe0" stroke-width="1.4" filter="url(#sketch)"/>
+    <circle cx="120" cy="20" r="4" fill="none" stroke="#f5efe0" stroke-width="1.4" filter="url(#sketch)"/>
+    <text x="120" y="118" font-size="8" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">núcleo</text>
+    <text x="200" y="60" font-size="9" font-family="Courier Prime" fill="#b7c9bc">n=1,2,3...</text>
+    </svg>`
+  },
+  {
+    era:'cuantico', year:'1924', name:'Louis de Broglie', tag:'Dualidad onda–partícula', sym:'Br',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Broglie Big.jpg?width=400',
+    desc:[
+      'Propuso que el electrón no se comporta únicamente como una partícula, sino también como una onda, extendiendo a la materia lo que ya se sabía de la luz.',
+      'Esta idea de la dualidad onda–partícula abrió el camino hacia un modelo atómico basado en la probabilidad, en lugar de órbitas fijas y definidas.'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="120" cy="100" r="10" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.6" filter="url(#sketch)"/>
+    <path d="M40,100 Q60,58 80,100 T120,100 T160,100 T200,100" fill="none" stroke="#7fa8c9" stroke-width="2" filter="url(#sketch)"/>
+    <text x="120" y="140" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">electrón = partícula + onda</text>
+    </svg>`
+  },
+  {
+    era:'cuantico', year:'1926', name:'Erwin Schrödinger', tag:'Modelo mecánico-cuántico', sym:'Sr',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Erwin Schrödinger (1933).jpg?width=400',
+    desc:[
+      'Desarrolló una ecuación matemática que describe al electrón como una onda de probabilidad, no como una partícula en una trayectoria fija.',
+      'De ahí surge el concepto de orbital: una región del espacio alrededor del núcleo donde existe mayor probabilidad de encontrar al electrón (una "nube electrónica").'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="120" cy="100" r="9" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="120" cy="100" r="30" fill="none" stroke="#7fa8c9" stroke-width="1" stroke-dasharray="1 4" filter="url(#sketch)"/>
+    <circle cx="120" cy="100" r="45" fill="none" stroke="#7fa8c9" stroke-width="1" stroke-dasharray="1 5" opacity=".8" filter="url(#sketch)"/>
+    <circle cx="120" cy="100" r="60" fill="none" stroke="#7fa8c9" stroke-width="1" stroke-dasharray="1 6" opacity=".55" filter="url(#sketch)"/>
+    <circle cx="120" cy="100" r="72" fill="none" stroke="#7fa8c9" stroke-width="1" stroke-dasharray="1 7" opacity=".3" filter="url(#sketch)"/>
+    <text x="120" y="180" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">nube de probabilidad (orbital)</text>
+    </svg>`
+  },
+  {
+    era:'cuantico', year:'1927', name:'Werner Heisenberg', tag:'Principio de incertidumbre', sym:'Hb',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv Bild183-R57262, Werner Heisenberg.jpg?width=400',
+    desc:[
+      'Formuló el principio de incertidumbre: es imposible conocer con exactitud, al mismo tiempo, la posición exacta y la velocidad (momento) de un electrón.',
+      'Este principio reforzó la idea de que el átomo solo puede describirse en términos de probabilidades, y no de trayectorias precisas.'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="120" cy="100" r="9" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="150" cy="70" r="4" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <circle cx="150" cy="70" r="18" fill="none" stroke="#7fa8c9" stroke-width="1" stroke-dasharray="1 3" filter="url(#sketch)"/>
+    <text x="185" y="55" font-size="8" font-family="Courier Prime" fill="#b7c9bc">¿posición?</text>
+    <text x="185" y="90" font-size="8" font-family="Courier Prime" fill="#b7c9bc">¿velocidad?</text>
+    <text x="120" y="180" font-size="9" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">no se pueden saber ambas a la vez</text>
+    </svg>`
+  },
+  {
+    era:'cuantico', year:'1932', name:'James Chadwick', tag:'Descubrimiento del neutrón', sym:'Cw',
+    photo:'https://commons.wikimedia.org/wiki/Special:FilePath/James Chadwick.jpg?width=400',
+    desc:[
+      'Descubrió el neutrón, una partícula subatómica sin carga eléctrica presente en el núcleo, junto a los protones.',
+      'Con este hallazgo se completó la estructura básica del átomo: protones y neutrones en el núcleo, y electrones alrededor de él.'
+    ],
+    svg:`<svg viewBox="0 0 240 200">
+    <circle cx="105" cy="95" r="12" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.4" filter="url(#sketch)"/>
+    <circle cx="130" cy="105" r="12" fill="url(#hatchYellow)" stroke="#e7b750" stroke-width="1.4" filter="url(#sketch)"/>
+    <circle cx="118" cy="80" r="12" fill="url(#hatchDim)" stroke="#b7c9bc" stroke-width="1.4" filter="url(#sketch)"/>
+    <circle cx="140" cy="85" r="12" fill="url(#hatchDim)" stroke="#b7c9bc" stroke-width="1.4" filter="url(#sketch)"/>
+    <circle cx="60" cy="40" r="4" fill="none" stroke="#7fa8c9" stroke-width="1.6" filter="url(#sketch)"/>
+    <text x="105" y="130" font-size="8" font-family="Courier Prime" text-anchor="middle" fill="#e7b750">protón (+)</text>
+    <text x="150" y="130" font-size="8" font-family="Courier Prime" text-anchor="middle" fill="#b7c9bc">neutrón (0)</text>
+    <text x="60" y="25" font-size="8" font-family="Courier Prime" text-anchor="middle" fill="#7fa8c9">electrón (−)</text>
+    </svg>`
+  }
+];
+
+const eraNames = {antiguo:'Antigüedad — la idea filosófica', clasico:'Siglo XIX–XX — el modelo clásico', cuantico:'Siglo XX — la revolución cuántica'};
+
+const tl = document.getElementById('timeline');
+tl.innerHTML = '<div class="spine"></div>';
+let lastEra = null;
+
+DATA.forEach((s, i) => {
+  if(s.era !== lastEra){
+    const label = document.createElement('div');
+    label.className = 'era-label';
+    label.textContent = eraNames[s.era];
+    tl.appendChild(label);
+    lastEra = s.era;
+  }
+  const num = String(i+1).padStart(2,'0');
+  const photoSrc = encodeURI(s.photo);
+  const node = document.createElement('div');
+  node.className = 'node';
+  node.dataset.era = s.era;
+  node.innerHTML = `
+    <button class="node-head" aria-expanded="false">
+      <span class="portrait" data-init="${s.sym}"><img src="${photoSrc}" alt="Retrato de ${s.name}" loading="lazy" onerror="this.style.display='none'"></span>
+      <span class="year mono">${num} · ${s.year}</span>
+      <span class="node-name">${s.name}</span>
+      <span class="node-tag">${s.tag}</span>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <div class="node-body">
+      <div class="node-body-inner">
+        <div class="diagram-col">
+          <div class="subject-card">
+            <span class="portrait-lg" data-init="${s.sym}">
+              <img src="${photoSrc}" alt="Retrato de ${s.name}" loading="lazy" onerror="this.style.display='none'">
+              <span class="tint"></span>
+              <span class="badge">${s.sym}</span>
+            </span>
+            <div class="who"><strong>${s.name}</strong><span>${num} · ${s.year}</span></div>
+          </div>
+          <div class="diagram">${s.svg}</div>
+        </div>
+        <div class="content">
+          <h4>Aporte a la teoría atómica</h4>
+          ${s.desc.map(p => `<p>${p}</p>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  const btn = node.querySelector('.node-head');
+  btn.addEventListener('click', () => {
+    const open = node.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  tl.appendChild(node);
+});
+</script>
+</body>
+</html>
